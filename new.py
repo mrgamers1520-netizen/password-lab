@@ -1,61 +1,76 @@
-def convert_text(text):
-    # Convert the text to all uppercase
-    upper_text = text.upper()
-    
-    # Convert the text to all lowercase
-    lower_text = text.lower()
-    
-    # Return both versions
-    return upper_text, lower_text
-
-# Example usage:
-upper, lower = convert_text("Hello World")
-print(upper)  # Output: HELLO WORLD
-print(lower)  # Output: hello world
 import random
 import string
 
-# 1. Generate a random number between 0 and 100
-random_number = random.randint(0, 100)
 
-# 2. Generate a random symbol (e.g., !, @, #, $, %)
-random_symbol = random.choice(string.punctuation)
+def convert_text(text):
+    """Return the uppercase and lowercase versions of text."""
+    return text.upper(), text.lower()
 
-# 3. Generate random text (e.g., 8 random letters)
-random_text = ''.join(random.choices(string.ascii_letters, k=8))
 
-# 4. Generate a random mix of numbers, symbols, and text together
-all_characters = string.ascii_letters + string.digits + string.punctuation
-random_mix = ''.join(random.choices(all_characters, k=12))
+def generate_random_number(minimum=0, maximum=100):
+    """Return a random integer between minimum and maximum, inclusive."""
+    if minimum > maximum:
+        raise ValueError("minimum cannot be greater than maximum")
+    return random.randint(minimum, maximum)
 
-print("Number (0-100):", random_number)
-print("Symbol:", random_symbol)
-print("Text:", random_text)
-print("Mixed:", random_mix)
-# Generate numbers from 1 to 105
-for num in range(1, 106):
-    # Convert the number into text (a string)
-    number_text = str(num)
-    
-    # Get the size (number of characters) of the text
+
+def generate_random_symbol():
+    """Return one random punctuation symbol."""
+    return random.choice(string.punctuation)
+
+
+def generate_random_text(length=8):
+    """Return random letters with the requested length."""
+    if length < 0:
+        raise ValueError("length cannot be negative")
+    return "".join(random.choices(string.ascii_letters, k=length))
+
+
+def generate_random_mix(length=12):
+    """Return random letters, digits, and symbols with the requested length."""
+    if length < 0:
+        raise ValueError("length cannot be negative")
+    characters = string.ascii_letters + string.digits + string.punctuation
+    return "".join(random.choices(characters, k=length))
+
+
+def classify_number(number):
+    """Classify a number by its digit count."""
+    number_text = str(number)
     size = len(number_text)
-    
-    # Use conditions to check the size
     if size == 1:
-        print(f"'{number_text}' has 1 digit (Small)")
-    elif size == 2:
-        print(f"'{number_text}' has 2 digits (Medium)")
-    else:
-        print(f"'{number_text}' has {size} digits (Large)")
-# Sample generated text
-generated_texts = ["HELLO", "world", "Python3", "123"]
+        return number_text, "1 digit (Small)"
+    if size == 2:
+        return number_text, "2 digits (Medium)"
+    return number_text, f"{size} digits (Large)"
 
-# Loop through each generated text
-for text in generated_texts:
-    # Check the case using conditions
+
+def classify_text(text):
+    """Classify text by letter case."""
     if text.isupper():
-        print(f"'{text}' is in UPPERCASE")
-    elif text.islower():
-        print(f"'{text}' is in lowercase")
-    else:
-        print(f"'{text}' is mixed case or has no letters")
+        return "UPPERCASE"
+    if text.islower():
+        return "lowercase"
+    return "mixed case or has no letters"
+
+
+def main():
+    upper, lower = convert_text("Hello World")
+    print(upper)
+    print(lower)
+
+    print("Number (0-100):", generate_random_number())
+    print("Symbol:", generate_random_symbol())
+    print("Text:", generate_random_text())
+    print("Mixed:", generate_random_mix())
+
+    for number in range(1, 106):
+        number_text, description = classify_number(number)
+        print(f"'{number_text}' has {description}")
+
+    for text in ["HELLO", "world", "Python3", "123"]:
+        print(f"'{text}' is {classify_text(text)}")
+
+
+if __name__ == "__main__":
+    main()
