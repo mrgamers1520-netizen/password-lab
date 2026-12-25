@@ -4,7 +4,6 @@ def convert_text(text):
     
     # Convert the text to all lowercase
     lower_text = text.lower()
-    
     # Return both versions
     return upper_text, lower_text
 
