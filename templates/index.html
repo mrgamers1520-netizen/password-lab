@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Password Generator!</h1>
+    <p class="intro">Protect your online accounts with confidence. Create unique passwords in seconds to strengthen your digital security.</p>
+
+    <form method="POST" action="/">
+      <div class="top-row">
+        <div class="password-box">
+          <input type="text" id="passwordField" value="{{ password }}" placeholder="Password" readonly>
+          <button type="button" id="copyBtn" title="Copy password">📋</button>
+        </div>
+        <button type="submit" class="generate">Generate password</button>
+      </div>
+
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% endif %}
+
+      <div class="options">
+        <label>Password length
+          <input type="number" name="length" min="4" max="64" value="{{ settings.length }}">
+        </label>
+        <label>Allow lowercase
+          <input type="checkbox" name="lower" {% if settings.lower %}checked{% endif %}>
+        </label>
+        <label>Allow numbers
+          <input type="checkbox" name="numbers" {% if settings.numbers %}checked{% endif %}>
+        </label>
+        <label>Allow symbols
+          <input type="checkbox" name="symbols" {% if settings.symbols %}checked{% endif %}>
+        </label>
+        <label>Allow uppercase
+          <input type="checkbox" name="upper" {% if settings.upper %}checked{% endif %}>
+        </label>
+        <label>Allow duplicates
+          <input type="checkbox" name="duplicates" {% if settings.duplicates %}checked{% endif %}>
+        </label>
+      </div>
+    </form>
+
+    {% if strength %}
+    <section class="strength {{ strength.label|lower }}">
+      <h2>Strength: {{ strength.label }}</h2>
+      <div class="bar"><div class="fill" style="width: {{ strength.percent }}%"></div></div>
+      {% if strength.tips %}
+      <ul>
+        {% for tip in strength.tips %}
+        <li>{{ tip }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="tips">
+      <h2>🔐 Password safety tips</h2>
+      <ul>
+        {% for tip in tips %}
+        <li>{{ tip }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
