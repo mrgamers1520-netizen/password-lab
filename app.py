@@ -16,3 +16,14 @@ SECURITY_TIPS = [
     "Avoid names, birthdays and pet names. Attckers try those first.",
     "Change your passwords straight away if a site says ."
 ]
+def get_character_groups(use_lower, use_upper, use_numbers, use_symbols):
+    groups = []
+    if use_lower:
+        groups.append(string.ascii_lowercase)
+    if use_upper:
+        groups.append(string.ascii_uppercase)
+    if use_numbers:
+        groups.append(string.digits)
+    if use_symbols:
+        groups.append(SYMBOLS)
+    return groups
